@@ -1,0 +1,161 @@
+---
+import { site } from '../config/site';
+
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/support', label: 'Support' },
+  { href: '/privacy-policy', label: 'Privacy Policy' },
+];
+---
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a class="footer__logo" href="/">
+        <img src="/app-icon.png" width="40" height="40" alt="" aria-hidden="true" />
+        <span>{site.name}</span>
+      </a>
+      <p class="footer__tagline">
+        Offline-first job photo reports and on-device PDFs for contractors and field teams.
+      </p>
+    </div>
+    <nav class="footer__nav" aria-label="Footer">
+      <p class="footer__heading">Pages</p>
+      <ul>
+        {links.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="footer__stores">
+      <p class="footer__heading">Download</p>
+      <ul class="footer__store-list">
+        {
+          site.androidStoreUrl ? (
+            <li>
+              <a
+                class="footer__store"
+                href={site.androidStoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Google Play
+              </a>
+            </li>
+          ) : null
+        }
+        {
+          site.iosStoreUrl ? (
+            <li>
+              <a
+                class="footer__store"
+                href={site.iosStoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                App Store
+              </a>
+            </li>
+          ) : null
+        }
+      </ul>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <p>© {site.currentYear} {site.name}. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--text);
+    color: #e2e8f0;
+    padding-block: 3rem 1.5rem;
+    margin-top: auto;
+  }
+
+  .footer__grid {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .footer__grid {
+      grid-template-columns: 1.4fr 0.6fr 0.6fr;
+    }
+  }
+
+  .footer__logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: #f8fafc;
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+
+  .footer__logo img {
+    border-radius: var(--radius-sm);
+  }
+
+  .footer__tagline {
+    margin-top: 0.75rem;
+    color: #94a3b8;
+    font-size: 0.9375rem;
+    max-width: 32ch;
+  }
+
+  .footer__heading {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+    margin: 0 0 0.75rem;
+  }
+
+  .footer__nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .footer__nav a,
+  .footer__store {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.9375rem;
+  }
+
+  .footer__nav a:hover,
+  .footer__store:hover {
+    color: #fff;
+  }
+
+  .footer__store-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .footer__bottom {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .footer__bottom p {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: #64748b;
+  }
+</style>

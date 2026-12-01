@@ -1,0 +1,245 @@
+---
+import Button from './Button.astro';
+import StoreButtons from './StoreButtons.astro';
+import { site } from '../config/site';
+---
+
+<section class="hero section">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow">Offline-first · Android &amp; iOS</p>
+      <h1>Professional job photo reports, built for the field.</h1>
+      <p class="lead">
+        {site.tagline} Organize site photos by section, annotate, and export branded PDFs on your device—no cloud account required.
+      </p>
+      <div class="hero__actions">
+        <StoreButtons class="hero__stores" />
+        <Button href="#features" variant="secondary" size="lg" class="hero__features-link">
+          See features
+        </Button>
+      </div>
+      <ul class="hero__pills" role="list">
+        <li>Works without internet</li>
+        <li>On-device PDF export</li>
+        <li>You control backups &amp; sharing</li>
+      </ul>
+    </div>
+    <div class="hero__visual" aria-hidden="true">
+      <div class="phone-frame">
+        <div class="phone-frame__screen">
+          <div class="ui-header">
+            <span class="ui-dot"></span>
+            <span class="ui-title">Reports</span>
+          </div>
+          <div class="ui-card ui-card--accent">
+            <span class="ui-label">Today</span>
+            <strong>Riverside HVAC — Unit 4</strong>
+            <span class="ui-meta">12 photos · PDF ready</span>
+          </div>
+          <div class="ui-thumbs">
+            <span></span><span></span><span></span><span class="ui-more">+8</span>
+          </div>
+          <div class="ui-section">
+            <span>Before / After</span>
+            <div class="ui-split">
+              <span></span><span></span>
+            </div>
+          </div>
+          <div class="ui-cta">Export PDF</div>
+        </div>
+      </div>
+      <div class="hero__glow"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 8vw, 5rem);
+    overflow: hidden;
+  }
+
+  .hero__grid {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .hero__grid {
+      grid-template-columns: 1fr 0.95fr;
+      gap: 4rem;
+    }
+  }
+
+  .hero h1 {
+    margin: 0 0 1rem;
+    max-width: 14ch;
+  }
+
+  .hero__actions {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .hero__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hero__pills li {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    padding: 0.375rem 0.75rem;
+    border-radius: 999px;
+  }
+
+  .hero__visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero__glow {
+    position: absolute;
+    inset: 10% 5% auto;
+    height: 70%;
+    background: radial-gradient(ellipse at center, var(--primary-soft) 0%, transparent 70%);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .phone-frame {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 300px);
+    padding: 12px;
+    background: var(--text);
+    border-radius: 36px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .phone-frame__screen {
+    background: var(--bg);
+    border-radius: 28px;
+    padding: 1.25rem;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .ui-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .ui-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .ui-title {
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: var(--text);
+  }
+
+  .ui-card {
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    border: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .ui-card--accent {
+    border-color: rgba(37, 99, 235, 0.25);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .ui-label {
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .ui-card strong {
+    font-size: 0.9375rem;
+    color: var(--text);
+  }
+
+  .ui-meta {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .ui-thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+  }
+
+  .ui-thumbs span {
+    aspect-ratio: 1;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(145deg, #e2e8f0, #cbd5e1);
+  }
+
+  .ui-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--surface-muted) !important;
+  }
+
+  .ui-section {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .ui-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .ui-split span {
+    height: 64px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, #dbeafe 0%, #a7f3d0 100%);
+  }
+
+  .ui-cta {
+    margin-top: auto;
+    text-align: center;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.75rem;
+    border-radius: var(--radius-md);
+  }
+</style>

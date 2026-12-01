@@ -1,0 +1,49 @@
+---
+import Button from './Button.astro';
+import { site } from '../config/site';
+
+interface Props {
+  size?: 'md' | 'lg';
+  class?: string;
+  /** Light-on-dark styling for footer CTA band */
+  onDark?: boolean;
+}
+
+const { size = 'lg', class: className = '', onDark = false } = Astro.props;
+
+const hasAndroid = Boolean(site.androidStoreUrl);
+const hasIos = Boolean(site.iosStoreUrl);
+---
+
+{
+  hasAndroid || hasIos ? (
+    <div class:list={['store-buttons', 'btn-row', className]} id="download">
+      {hasAndroid ? (
+        <Button
+          href={site.androidStoreUrl!}
+          variant={onDark ? 'secondary' : 'primary'}
+          size={size}
+          external
+        >
+          {size === 'lg' ? 'Get it on Google Play' : 'Google Play'}
+        </Button>
+      ) : null}
+      {hasIos ? (
+        <Button
+          href={site.iosStoreUrl!}
+          variant="secondary"
+          size={size}
+          external
+        >
+          {size === 'lg' ? 'Download on the App Store' : 'App Store'}
+        </Button>
+      ) : null}
+    </div>
+  ) : null
+}
+
+<style>
+  .store-buttons {
+    flex-wrap: wrap;
+  }
+</style>

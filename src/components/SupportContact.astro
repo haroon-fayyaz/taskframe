@@ -1,0 +1,74 @@
+---
+import Button from './Button.astro';
+import { site } from '../config/site';
+
+interface Props {
+  embedded?: boolean;
+}
+
+const { embedded = false } = Astro.props;
+---
+
+{
+  embedded ? (
+    <div class="still-help still-help--embedded" id="contact-form" aria-labelledby="still-need-help-title">
+      <div class="still-help__card">
+        <h2 class="section-title" id="still-need-help-title">Still Need Help?</h2>
+        <p>
+          If you have a question, encountered a problem, or want to report a bug, please submit a
+          support request using our contact form. Include as much detail as possible so we can
+          better understand the issue.
+        </p>
+        <div class="btn-row still-help__actions">
+          <Button href={site.contactFormUrl} variant="primary" size="lg" external>
+            Contact TaskFrame Support
+          </Button>
+        </div>
+      </div>
+    </div>
+  ) : (
+    <section class="section still-help" id="contact-form" aria-labelledby="still-need-help-title">
+      <div class="container container--narrow still-help__card">
+        <h2 class="section-title" id="still-need-help-title">Still Need Help?</h2>
+        <p>
+          If you have a question, encountered a problem, or want to report a bug, please submit a
+          support request using our contact form. Include as much detail as possible so we can
+          better understand the issue.
+        </p>
+        <div class="btn-row still-help__actions">
+          <Button href={site.contactFormUrl} variant="primary" size="lg" external>
+            Contact TaskFrame Support
+          </Button>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .still-help--embedded {
+    margin-top: 3.5rem;
+  }
+
+  .still-help__card {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.5rem, 4vw, 2rem);
+    box-shadow: var(--shadow-md);
+  }
+
+  .still-help__card p {
+    margin-bottom: 1.25rem;
+    font-size: 0.9375rem;
+  }
+
+  .still-help__card .section-title {
+    margin-bottom: 0.75rem;
+    font-size: 1.5rem;
+  }
+
+  .still-help__actions {
+    margin-bottom: 0;
+  }
+</style>

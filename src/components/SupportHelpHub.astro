@@ -1,0 +1,55 @@
+---
+import StoreBadgeLinks from './StoreBadgeLinks.astro';
+import SupportContact from './SupportContact.astro';
+import { site } from '../config/site';
+---
+
+<section class="section answers">
+  <div class="container container--narrow">
+    <h2 class="section-title">Where to find answers</h2>
+    <ul class="answers__list">
+      <li>
+        <strong>In the app:</strong> Open <strong>Settings</strong> for
+        <strong>Privacy</strong> (usage analytics and privacy policy),
+        <strong>Backup &amp; restore</strong> (what is stored on your device),
+        notifications, and business profile options. The home dashboard setup checklist
+        walks through reports, photos, and PDF export.
+      </li>
+      <li>
+        <strong>On this site:</strong>
+        <a href="/privacy-policy">Privacy Policy</a> for how data is handled, plus the
+        <a href="/support#faq">FAQs</a> and troubleshooting tips below.
+      </li>
+      <li>
+        <strong>Get the app:</strong> Download {site.name} on Android and iOS.
+        <StoreBadgeLinks />
+      </li>
+      <li>
+        <strong>In-app help link:</strong> <strong>Settings → Help &amp; Support</strong> opens
+        this page in your browser when you are online.
+      </li>
+    </ul>
+    <SupportContact embedded />
+  </div>
+</section>
+
+<style>
+  .answers__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+  }
+
+  .answers__list strong {
+    color: var(--text);
+  }
+
+  .answers__list :global(.store-badges) {
+    margin-top: 0.875rem;
+  }
+</style>

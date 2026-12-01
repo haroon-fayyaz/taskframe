@@ -1,0 +1,311 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Hero from '../components/Hero.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import CTA from '../components/CTA.astro';
+import { site } from '../config/site';
+
+const metaDescription = site.description;
+---
+
+<MainLayout title="TaskFrame — Job site photo reports" description={metaDescription}>
+  <Hero />
+
+  <section class="section section--muted" id="features">
+    <div class="container">
+      <p class="eyebrow">Features</p>
+      <h2>Everything you need on site—nothing you do not.</h2>
+      <p class="lead section-intro">
+        TaskFrame is built around reports: capture job details, organize photos into sections and categories, and deliver a client-ready PDF from your phone.
+      </p>
+      <div class="grid-3 features-grid">
+        <FeatureCard
+          title="Offline-first reports"
+          description="Create reports, take photos, annotate, and generate PDFs without internet. Data lives in a local database on your device."
+        >
+          <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+          </svg>
+        </FeatureCard>
+        <FeatureCard
+          title="Organized photo workflow"
+          description="Industry templates, sections, before/after pairs, captions, and non-destructive annotations. Originals stay untouched."
+        >
+          <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="M21 15l-5-5L5 21" />
+          </svg>
+        </FeatureCard>
+        <FeatureCard
+          title="On-device PDF export"
+          description="Branded PDFs generated with pdf-lib on your phone—no server rendering. Open, share, or save via the system share sheet."
+        >
+          <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
+          </svg>
+        </FeatureCard>
+        <FeatureCard
+          title="Industry templates"
+          description="Templates for general contracting, inspection, maintenance, cleaning, roofing, HVAC, and more—with checklist support on Pro."
+        >
+          <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+        </FeatureCard>
+        <FeatureCard
+          title="Backup &amp; restore"
+          description="Export a ZIP backup you control—database, images, signatures, and optional PDFs. Restore when you switch devices."
+        >
+          <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+        </FeatureCard>
+        <FeatureCard
+          title="Optional local reminders"
+          description="Configurable notifications for drafts, backups, signatures, and more—all on-device. No marketing pushes."
+        >
+          <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+        </FeatureCard>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container steps">
+      <p class="eyebrow">How it works</p>
+      <h2>From first photo to client-ready PDF</h2>
+      <ol class="steps__list">
+        <li>
+          <strong>Start a report</strong>
+          <span>Pick a template, add job and customer details, and capture or import photos.</span>
+        </li>
+        <li>
+          <strong>Organize on site</strong>
+          <span>Group photos into sections, set categories, add captions, and link before/after pairs.</span>
+        </li>
+        <li>
+          <strong>Review &amp; annotate</strong>
+          <span>Mark up photos non-destructively. Fill checklists on Pro when your template includes them.</span>
+        </li>
+        <li>
+          <strong>Export &amp; share</strong>
+          <span>Generate a PDF on the device, then open or share through email, messaging, or cloud storage.</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--muted">
+    <div class="container showcase">
+      <p class="eyebrow">Product</p>
+      <h2>Built for contractors, inspectors, and technicians</h2>
+      <div class="showcase__grid">
+        <div class="showcase__panel">
+          <h3>Who uses TaskFrame</h3>
+          <ul>
+            <li>General contractors and trades documenting work on site</li>
+            <li>Property inspectors and maintenance teams</li>
+            <li>Cleaning, restoration, roofing, HVAC, and plumbing service calls</li>
+            <li>Anyone who needs dated, organized photo evidence with a PDF</li>
+          </ul>
+        </div>
+        <div class="showcase__panel showcase__panel--pro">
+          <h3>TaskFrame Pro</h3>
+          <p class="showcase__note">
+            Pro is an auto-renewing subscription via Google Play or the App Store. Free tier includes full report editing; Pro unlocks unlimited PDF export, branding, signatures, checklists, saved job sites, and more.
+          </p>
+          <ul class="pro-list">
+            <li><span>Free</span> Up to 3 distinct reports with PDF export (regenerate anytime)</li>
+            <li><span>Pro</span> Unlimited PDFs, logo on PDF, signatures, 2-up layout</li>
+            <li><span>Pro</span> All premium templates, custom fields, dashboard insights</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container benefits">
+      <p class="eyebrow">Why TaskFrame</p>
+      <h2>Your data stays yours</h2>
+      <div class="benefits__grid">
+        <article>
+          <h3>No required cloud account</h3>
+          <p>Reports and media are stored locally. You choose when and how to back up or share exports.</p>
+        </article>
+        <article>
+          <h3>Field-ready offline</h3>
+          <p>Spotty signal on the job site is fine. Capture and PDF generation do not depend on a connection.</p>
+        </article>
+        <article>
+          <h3>Professional deliverables</h3>
+          <p>Business profile details, sections, metadata lines, QR on PDF, and optional before/after blocks.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</MainLayout>
+
+<style>
+  .section-intro {
+    margin-bottom: 2.5rem;
+  }
+
+  .features-grid {
+    margin-top: 2rem;
+  }
+
+  .steps__list {
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 1.25rem;
+    counter-reset: step;
+  }
+
+  @media (min-width: 768px) {
+    .steps__list {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+  }
+
+  .steps__list li {
+    counter-increment: step;
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    padding-left: 3.5rem;
+  }
+
+  .steps__list li::before {
+    content: counter(step);
+    position: absolute;
+    left: 1.25rem;
+    top: 1.35rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .steps__list strong {
+    display: block;
+    color: var(--text);
+    margin-bottom: 0.35rem;
+  }
+
+  .steps__list span {
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+  }
+
+  .showcase__grid {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .showcase__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .showcase__panel {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .showcase__panel h3 {
+    margin-top: 0;
+  }
+
+  .showcase__panel ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+  }
+
+  .showcase__panel li + li {
+    margin-top: 0.5rem;
+  }
+
+  .showcase__panel--pro {
+    border-color: rgba(37, 99, 235, 0.2);
+    background: linear-gradient(180deg, var(--surface) 0%, var(--primary-soft) 120%);
+  }
+
+  .showcase__note {
+    font-size: 0.9375rem;
+  }
+
+  .pro-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .pro-list li {
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+  }
+
+  .pro-list span {
+    display: inline-block;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--primary);
+    margin-right: 0.5rem;
+  }
+
+  .benefits__grid {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .benefits__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .benefits__grid article {
+    padding: 1.5rem 0;
+    border-top: 2px solid var(--primary);
+  }
+
+  .benefits__grid h3 {
+    margin-top: 0;
+  }
+</style>

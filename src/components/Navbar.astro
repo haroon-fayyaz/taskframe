@@ -1,0 +1,245 @@
+---
+import { site } from '../config/site';
+
+const path = Astro.url.pathname;
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/support', label: 'Support' },
+  { href: '/privacy-policy', label: 'Privacy Policy' },
+];
+
+const isActive = (href: string) =>
+  href === '/' ? path === '/' : path.startsWith(href);
+---
+
+<header class="navbar">
+  <div class="container navbar__inner">
+    <a class="brand" href="/">
+      <img src="/app-icon.png" width="36" height="36" alt="" aria-hidden="true" />
+      <span class="brand__name">{site.name}</span>
+    </a>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" />
+    <label for="nav-toggle" class="nav-hamburger" aria-label="Open menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <nav class="nav" aria-label="Primary">
+      <ul class="nav__list">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class:list={['nav__link', { 'nav__link--active': isActive(link.href) }]}
+                aria-current={isActive(link.href) ? 'page' : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="nav__stores">
+        {
+          site.androidStoreUrl ? (
+            <a
+              class="nav__cta"
+              href={site.androidStoreUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Google Play
+            </a>
+          ) : null
+        }
+        {
+          site.iosStoreUrl ? (
+            <a
+              class="nav__cta nav__cta--secondary"
+              href={site.iosStoreUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              App Store
+            </a>
+          ) : null
+        }
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .navbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    letter-spacing: -0.02em;
+  }
+
+  .brand img {
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .nav-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .nav-hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0.5rem;
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+  }
+
+  .nav-hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: transform 0.2s ease;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border-light);
+    padding: 1rem 1.5rem 1.25rem;
+    box-shadow: var(--shadow-md);
+  }
+
+  .nav-toggle:checked ~ .nav {
+    display: block;
+  }
+
+  .nav__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .nav__link {
+    display: block;
+    padding: 0.625rem 0;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .nav__link:hover,
+  .nav__link--active {
+    color: var(--primary);
+  }
+
+  .nav__stores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .nav__cta {
+    display: inline-flex;
+    padding: 0.625rem 1rem;
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+  }
+
+  .nav__cta:hover {
+    background: var(--primary-dark);
+    color: #fff;
+  }
+
+  .nav__cta--secondary {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .nav__cta--secondary:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-color: var(--primary);
+  }
+
+  @media (min-width: 768px) {
+    .nav-hamburger {
+      display: none;
+    }
+
+    .nav-toggle {
+      display: none;
+    }
+
+    .nav {
+      display: flex;
+      position: static;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 0;
+      border: none;
+      box-shadow: none;
+      background: transparent;
+    }
+
+    .nav__list {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .nav__link {
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .nav__link--active {
+      background: var(--primary-soft);
+    }
+
+    .nav__stores {
+      margin-top: 0;
+    }
+  }
+</style>

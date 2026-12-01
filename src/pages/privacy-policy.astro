@@ -1,0 +1,403 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+
+const lastUpdated = 'October 18, 2026';
+const effectiveDate = 'October 18, 2026';
+
+const toc = [
+  { id: 'who-we-are', label: 'Who we are' },
+  { id: 'scope', label: 'Scope' },
+  { id: 'summary', label: 'Summary' },
+  { id: 'information', label: 'Information the App processes' },
+  { id: 'permissions', label: 'Device permissions' },
+  { id: 'how-we-use', label: 'How we use information' },
+  { id: 'leaves-device', label: 'When information leaves your device' },
+  { id: 'retention', label: 'Data retention and deletion' },
+  { id: 'security', label: 'Security' },
+  { id: 'children', label: 'Children’s privacy' },
+  { id: 'rights', label: 'Your rights and choices' },
+  { id: 'international', label: 'International transfers' },
+  { id: 'changes', label: 'Changes' },
+  { id: 'contact', label: 'Contact' },
+];
+
+const meta =
+  'Privacy Policy for TaskFrame—how on-device job reports, photos, permissions, analytics opt-in, and subscriptions are handled.';
+---
+
+<MainLayout title="Privacy Policy" description={meta} canonicalPath="/privacy-policy">
+  <section class="section policy-hero">
+    <div class="container container--narrow">
+      <p class="eyebrow">Legal</p>
+      <h1>Privacy Policy</h1>
+      <p class="policy-meta">
+        <strong>Effective date:</strong> {effectiveDate}<br />
+        <strong>Last updated:</strong> {lastUpdated}
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--muted">
+    <div class="container policy-layout">
+      <nav class="policy-toc" aria-label="Table of contents">
+        <p class="toc-title">On this page</p>
+        <ul>
+          {toc.map((item) => (
+            <li>
+              <a href={`#${item.id}`}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <article class="policy-body container--narrow">
+        <h2 id="who-we-are">1. Who we are</h2>
+        <p>
+          <strong>TaskFrame</strong> (“we,” “us,” or “our”) operates the mobile application <strong>TaskFrame</strong> (the “App”).
+        </p>
+
+        <h2 id="scope">2. Scope</h2>
+        <p>
+          This policy describes how we handle information when you use the App on Android and iOS. It applies to the App only; it does not cover third-party websites or services you open from the App (for example, links you add to your business profile).
+        </p>
+
+        <h2 id="summary">3. Summary</h2>
+        <ul>
+          <li><strong>Your reports stay on your device</strong> by default. We do not operate a cloud account or sync service for your job photos, PDFs, or customer details.</li>
+          <li><strong>We do not sell your personal information</strong> or use it for cross-app advertising tracking.</li>
+          <li><strong>Optional features</strong> (camera, photos, location, notifications, saving to the photo library) use device permissions you can grant or revoke in system Settings.</li>
+          <li><strong>Limited network use:</strong> when you use location-related features, the App may send latitude and longitude to OpenStreetMap’s Nominatim service to obtain a human-readable address. We do not operate our own geocoding servers.</li>
+          <li><strong>Subscriptions</strong> are processed by Google Play or the Apple App Store; we receive only what those platforms provide to validate Pro access (for example, purchase or subscription status tied to your store account).</li>
+        </ul>
+
+        <h2 id="information">4. Information the App processes</h2>
+
+        <h3>4.1 Information you provide in the App (stored on your device)</h3>
+        <p>The App stores this locally (for example, in an on-device database and app storage) to provide its features:</p>
+        <div class="policy-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Examples</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Job reports</td>
+                <td>Report numbers, dates, job/customer names, site addresses, notes, checklists, custom fields, section labels</td>
+              </tr>
+              <tr>
+                <td>Photos &amp; media</td>
+                <td>Photos you capture or import, thumbnails, annotations, before/after comparisons, optional date/location overlays on images</td>
+              </tr>
+              <tr>
+                <td>Location on photos/reports</td>
+                <td>GPS coordinates and address text when you allow location and enable related settings</td>
+              </tr>
+              <tr>
+                <td>Business profile</td>
+                <td>Company name, logo, phone, email, website, address, default technician name (used on PDFs)</td>
+              </tr>
+              <tr>
+                <td>Saved contacts &amp; job sites</td>
+                <td>Customer and site details you save for reuse</td>
+              </tr>
+              <tr>
+                <td>Signatures</td>
+                <td>Signatures you draw for reports</td>
+              </tr>
+              <tr>
+                <td>PDFs</td>
+                <td>PDF reports generated on the device</td>
+              </tr>
+              <tr>
+                <td>Backups</td>
+                <td>ZIP backups you create; you choose where they are saved or shared</td>
+              </tr>
+              <tr>
+                <td>Preferences</td>
+                <td>Settings such as notification preferences, onboarding/tips state, and similar app configuration</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          You may include personal information about your customers, employees, or others in reports. <strong>You are responsible</strong> for having a lawful basis to collect and use that information and for sharing PDFs or backups appropriately.
+        </p>
+
+        <h3>4.2 Information collected automatically on the device</h3>
+        <ul>
+          <li>App activity stored locally, such as counts used to decide whether to show an in-app review prompt (not sent to our servers).</li>
+          <li>Diagnostic logs in developer builds only; production releases are not designed to send these logs to us.</li>
+        </ul>
+
+        <h3>4.3 Optional usage analytics (only if you opt in)</h3>
+        <p>
+          If you tap <strong>Allow analytics</strong> on first launch or enable <strong>Share usage analytics</strong> in Settings, the App sends anonymous product analytics to <strong>Google Firebase Analytics</strong>, such as screen views and feature use, app version and platform, and subscription status summary (Pro vs free—not payment card data).
+        </p>
+        <p>
+          We do <strong>not</strong> send report text, photos, PDFs, customer names, or site addresses in these analytics events. You can turn analytics off anytime in <strong>Settings → Privacy</strong>.
+        </p>
+
+        <h3>4.4 Information we do not collect on our servers</h3>
+        <p>
+          We do <strong>not</strong> require you to create an account, and we do <strong>not</strong> receive or store your report content, photos, or PDFs on servers we control as part of normal App use.
+        </p>
+
+        <h2 id="permissions">5. Device permissions</h2>
+        <p>Depending on how you use the App, it may request:</p>
+        <div class="policy-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Permission / access</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Camera</td><td>Take photos for job reports</td></tr>
+              <tr><td>Photo library (read)</td><td>Import existing photos into reports</td></tr>
+              <tr><td>Photo library (add)</td><td>Save before/after comparison images you export</td></tr>
+              <tr><td>Location (when in use)</td><td>Attach GPS and suggest site address on photos/reports</td></tr>
+              <tr><td>Notifications</td><td>Optional reminders related to reports</td></tr>
+              <tr><td>Storage (older Android versions)</td><td>Access media where required by the OS version</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>You can deny permissions; related features may be limited or unavailable.</p>
+
+        <h2 id="how-we-use">6. How we use information</h2>
+        <p>We use information <strong>on your device</strong> to:</p>
+        <ul>
+          <li>Create, edit, and organize job photo reports and PDFs</li>
+          <li>Annotate photos, generate comparisons, and apply your business branding</li>
+          <li>Prefill addresses when location is enabled</li>
+          <li>Send local notifications if you enable them</li>
+          <li>Determine Pro feature access via the app store billing systems</li>
+          <li>Occasionally request an in-app store review through Apple or Google’s standard APIs after successful use</li>
+        </ul>
+        <p>We do <strong>not</strong> use your data for targeted advertising or sell it to data brokers.</p>
+
+        <h2 id="leaves-device">7. When information leaves your device</h2>
+        <div class="policy-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Recipient</th>
+                <th>What is shared</th>
+                <th>Why</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>OpenStreetMap Nominatim</td>
+                <td>Approximate latitude/longitude; App identifies itself with User-Agent <code>TaskFrame/1.0</code></td>
+                <td>Reverse geocoding when location features are used</td>
+              </tr>
+              <tr>
+                <td>Google Play / Apple App Store</td>
+                <td>Purchase and subscription data per the store’s policies</td>
+                <td>Process payments, restore purchases, unlock Pro</td>
+              </tr>
+              <tr>
+                <td>Apple / Google (in-app review)</td>
+                <td>Minimal data per platform policy</td>
+                <td>Optional rating/review prompt</td>
+              </tr>
+              <tr>
+                <td>Google Firebase Analytics</td>
+                <td>Anonymous usage events (see §4.3)</td>
+                <td>Only if you opt in; improve the App</td>
+              </tr>
+              <tr>
+                <td>Apps/services you choose</td>
+                <td>PDFs, backup ZIPs, or shared files</td>
+                <td>When you use Share, Save, email, cloud drives, etc.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>We are <strong>not responsible</strong> for how third parties handle data once you share exports with them.</p>
+
+        <h2 id="retention">8. Data retention and deletion</h2>
+        <ul>
+          <li><strong>On device:</strong> Data remains until you delete it in the App, use backup/restore flows, or uninstall the App (which removes local app data subject to OS behavior).</li>
+          <li><strong>Backups:</strong> ZIP files you save outside the App are under your control; delete them wherever you stored them.</li>
+          <li><strong>Geocoding:</strong> Requests to Nominatim are subject to <a href="https://operations.osmfoundation.org/policies/nominatim/" rel="noopener noreferrer" target="_blank">OpenStreetMap / Nominatim usage and privacy policies</a>.</li>
+          <li><strong>Subscriptions:</strong> Transaction records are retained by Apple or Google according to their policies.</li>
+        </ul>
+
+        <h2 id="security">9. Security</h2>
+        <p>
+          We use reasonable measures appropriate to a local-first app (on-device storage, OS sandboxing). No method of storage or transmission is 100% secure; protect your device and backups like any business records.
+        </p>
+
+        <h2 id="children">10. Children’s privacy</h2>
+        <p>
+          The App is intended for business or professional use and is not directed to children under 13 (or the minimum age in your country). We do not knowingly collect personal information from children. Contact us if you believe a child has provided information through the App.
+        </p>
+
+        <h2 id="rights">11. Your rights and choices</h2>
+        <p>Depending on where you live, you may have rights to access, correct, delete, or restrict processing of personal information.</p>
+        <ul>
+          <li><strong>Most data is on your device:</strong> view, edit, or delete reports and settings in the App, revoke permissions in Settings, or uninstall.</li>
+          <li><strong>Geocoding:</strong> disable location for the App or turn off location-related options in App settings.</li>
+          <li><strong>Usage analytics:</strong> turn off Share usage analytics in Settings → Privacy, or tap Not now on the first-run prompt.</li>
+          <li><strong>California (CCPA/CPRA):</strong> We do not sell or share personal information for cross-context behavioral advertising as defined by California law. Requests regarding data we hold may be limited to information you send us directly.</li>
+          <li><strong>EEA/UK (GDPR):</strong> For data processed only on your device under your control, you are often the controller of customer/job-site data; we act as processor only if we assist you. Contact us for privacy requests related to information you send to us.</li>
+        </ul>
+
+        <h2 id="international">12. International transfers</h2>
+        <p>Nominatim and app store operators may process data in countries other than yours. Their policies govern those transfers.</p>
+
+        <h2 id="changes">13. Changes</h2>
+        <p>
+          We may update this policy. We will post the new version at this site and update the “Last updated” date. Continued use after changes means you accept the updated policy where permitted by law.
+        </p>
+
+        <h2 id="contact">14. Contact</h2>
+        <p>For in-app help without a support inbox on this site, see the <a href="/support">Support</a> page.</p>
+      </article>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .policy-hero h1 {
+    margin-bottom: 0.75rem;
+  }
+
+  .policy-meta {
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+  }
+
+  .policy-disclaimer {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    padding: 1rem;
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-light);
+  }
+
+  .policy-layout {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 960px) {
+    .policy-layout {
+      grid-template-columns: 220px 1fr;
+      align-items: start;
+    }
+  }
+
+  .policy-toc {
+    position: sticky;
+    top: 5rem;
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .toc-title {
+    margin: 0 0 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .policy-toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .policy-toc a {
+    text-decoration: none;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+  }
+
+  .policy-toc a:hover {
+    color: var(--primary);
+  }
+
+  .policy-body {
+    max-width: var(--prose-width);
+  }
+
+  .policy-body h2 {
+    margin-top: 2.5rem;
+    font-size: 1.375rem;
+    scroll-margin-top: 5rem;
+  }
+
+  .policy-body h2:first-of-type {
+    margin-top: 0;
+  }
+
+  .policy-body h3 {
+    margin-top: 1.5rem;
+    font-size: 1.0625rem;
+  }
+
+  .policy-body ul {
+    padding-left: 1.25rem;
+    color: var(--text-secondary);
+  }
+
+  .policy-body li {
+    margin-bottom: 0.35rem;
+  }
+
+  .policy-table-wrap {
+    overflow-x: auto;
+    margin: 1rem 0;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+
+  .policy-body table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  .policy-body th,
+  .policy-body td {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: top;
+    color: var(--text-secondary);
+  }
+
+  .policy-body th {
+    background: var(--surface-muted);
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .policy-body tr:last-child td {
+    border-bottom: none;
+  }
+
+  .policy-body code {
+    font-size: 0.8125rem;
+    background: var(--surface-muted);
+    padding: 0.125rem 0.35rem;
+    border-radius: 4px;
+  }
+</style>

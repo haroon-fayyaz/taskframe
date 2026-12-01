@@ -1,0 +1,169 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import FAQ from '../components/FAQ.astro';
+import SupportHelpHub from '../components/SupportHelpHub.astro';
+import type { FaqItem } from '../components/FAQ.astro';
+
+const faqs: FaqItem[] = [
+  {
+    question: 'Do I need internet to use TaskFrame?',
+    answer:
+      '<p>No. Creating reports, capturing photos, annotating, backing up, and generating PDFs work offline. Optional location features may use the network only to reverse-geocode coordinates into an address (OpenStreetMap Nominatim).</p>',
+  },
+  {
+    question: 'Where is my data stored?',
+    answer:
+      '<p>On your device—in a local database and app file storage. TaskFrame does not require a cloud account and does not upload report content to our servers during normal use. You control backups (ZIP files) and anything you share via the system share sheet.</p>',
+  },
+  {
+    question: 'How do backups and restore work?',
+    answer:
+      '<p>Go to <strong>Settings → Backup &amp; restore</strong>. You can create a ZIP backup that includes the database, report images, signatures, branding assets, and optional generated PDFs. Save or share the ZIP through Files, Drive, iCloud, or another app you choose. Restore replaces local data from a validated backup.</p>',
+  },
+  {
+    question: 'Why can’t I export more PDFs on the free tier?',
+    answer:
+      '<p>Free includes full report editing. PDF export is limited to <strong>3 distinct reports</strong> (you can regenerate those PDFs anytime). TaskFrame Pro removes the limit, the PDF watermark, and unlocks branding, signatures, checklists, saved job sites, premium templates for new reports, and more. Use <strong>Settings → Restore purchases</strong> after subscribing.</p>',
+  },
+  {
+    question: 'Restore purchases is not working',
+    answer:
+      '<p>Subscriptions are processed by Google Play or the Apple App Store. Install the app from the store (not a sideloaded build), sign in with the same store account used to purchase, open <strong>Settings → Restore purchases</strong>, and wait a moment on a stable connection. Emulators and debug builds often cannot reach billing services.</p>',
+  },
+  {
+    question: 'The app asked for camera, photos, or location—why?',
+    answer:
+      '<p>These permissions map to features you use: camera and photo library for capture and import, location when you enable GPS stamping or address suggestions, notifications for optional local reminders, and photo library (add) when you export before/after images. Deny any permission in system Settings; related features may be limited.</p>',
+  },
+  {
+    question: 'My PDF looks out of date',
+    answer:
+      '<p>TaskFrame tracks when report content or PDF settings change. Open the report and regenerate the PDF from the export flow. Pro features (logo, two photos per row, signatures, checklist summary) only apply when your subscription is active and settings are enabled.</p>',
+  },
+  {
+    question: 'How do I turn off usage analytics?',
+    answer:
+      '<p>On first launch you can tap <strong>Not now</strong>, or anytime go to <strong>Settings → Privacy</strong> and turn off <strong>Share usage analytics</strong>. When off, the app does not send Firebase Analytics events. Report text, photos, and customer details are not included in analytics.</p>',
+  },
+  {
+    question: 'Where can I read the privacy policy in the app?',
+    answer:
+      '<p>Open <strong>Settings</strong> and tap <strong>Privacy policy</strong> (opens this website when a connection is available). You can also visit the <a href="/privacy-policy">Privacy Policy</a> page here.</p>',
+  },
+];
+
+const meta =
+  'Help articles, FAQs, and troubleshooting for TaskFrame—offline job photo reports and on-device PDFs.';
+---
+
+<MainLayout title="Support" description={meta} canonicalPath="/support">
+  <section class="page-hero section">
+    <div class="container container--narrow page-hero__inner">
+      <p class="eyebrow">Support</p>
+      <h1>Help &amp; documentation</h1>
+      <p class="lead">
+        FAQs, troubleshooting, in-app Settings, and our contact form for bugs or questions.
+      </p>
+    </div>
+  </section>
+
+  <SupportHelpHub />
+
+  <section class="section section--muted" id="faq">
+    <div class="container container--narrow">
+      <h2 class="section-title">Frequently asked questions</h2>
+      <FAQ items={faqs} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container--narrow tips">
+      <h2 class="section-title">Troubleshooting tips</h2>
+      <ul>
+        <li><strong>Low storage:</strong> Large backups include photos; free space on the device before backup or PDF export.</li>
+        <li><strong>Share sheet fails:</strong> Try saving the PDF or backup to Files first, then share from there.</li>
+        <li><strong>Location address missing:</strong> Ensure location permission is granted and location options are on in photo settings; geocoding needs a brief network connection.</li>
+        <li><strong>After restore:</strong> If restore fails, the app attempts a safety snapshot—do not force-quit during restore.</li>
+        <li><strong>Privacy policy won’t open:</strong> Check connectivity, or open <a href="/privacy-policy">Privacy Policy</a> in a browser.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--muted">
+    <div class="container container--narrow">
+      <p class="section-title">Quick links</p>
+      <div class="help-cards">
+        <article class="help-card">
+          <h3>Dashboard checklist</h3>
+          <p>Guided first steps on Home for new reports, photos, and PDF export.</p>
+        </article>
+        <article class="help-card">
+          <h3>Contextual tips</h3>
+          <p>One-time hints based on how you use the app—no marketing notification spam.</p>
+        </article>
+        <article class="help-card">
+          <h3>Restore purchases</h3>
+          <p><strong>Settings → Restore purchases</strong> after subscribing via Google Play or the App Store.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .page-hero {
+    padding-bottom: 0;
+  }
+
+  .page-hero__inner {
+    text-align: left;
+  }
+
+  .page-hero h1 {
+    margin: 0 0 1rem;
+  }
+
+  .section-title {
+    margin: 0 0 1.5rem;
+    font-size: 1.5rem;
+  }
+
+  .help-cards {
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .help-cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .help-card {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .help-card h3 {
+    margin-top: 0;
+  }
+
+  .help-card p {
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+
+  .tips ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+  }
+
+  .tips li + li {
+    margin-top: 0.75rem;
+  }
+</style>

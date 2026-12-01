@@ -1,0 +1,71 @@
+---
+import Button from './Button.astro';
+import StoreButtons from './StoreButtons.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Ready to document your next job?',
+  description = 'Install TaskFrame on your phone. Capture photos offline, organize by section, and share a professional PDF when you are done.',
+} = Astro.props;
+---
+
+<section class="cta section">
+  <div class="container cta__card">
+    <div class="cta__content">
+      <h2>{title}</h2>
+      <p>{description}</p>
+      <StoreButtons onDark />
+      <Button href="/support" variant="secondary" size="lg" class="cta__support">
+        View support &amp; FAQs
+      </Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta__card {
+    background: linear-gradient(135deg, var(--primary) 0%, #1e40af 100%);
+    border-radius: var(--radius-xl);
+    padding: clamp(2rem, 5vw, 3rem);
+    color: #fff;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .cta__content {
+    max-width: 52ch;
+  }
+
+  .cta h2 {
+    color: #fff;
+    margin: 0 0 0.75rem;
+  }
+
+  .cta p {
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 1.5rem;
+  }
+
+  .cta :global(.store-buttons) {
+    margin-bottom: 0.75rem;
+  }
+
+  .cta :global(.cta__support) {
+    margin-top: 0.25rem;
+  }
+
+  .cta :global(.btn--secondary) {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.25);
+    color: #fff;
+  }
+
+  .cta :global(.btn--secondary:hover) {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #fff;
+    color: #fff;
+  }
+</style>

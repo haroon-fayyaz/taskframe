@@ -1,0 +1,87 @@
+---
+import { site } from '../config/site';
+---
+
+<div class="store-badges">
+  {
+    site.androidStoreUrl ? (
+      <a
+        class="store-badge store-badge--google"
+        href={site.androidStoreUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Get ${site.name} on Google Play (opens in a new tab)`}
+      >
+        <span class="store-badge__label">Get it on</span>
+        <span class="store-badge__name">Google Play</span>
+      </a>
+    ) : null
+  }
+  {
+    site.iosStoreUrl ? (
+      <a
+        class="store-badge store-badge--apple"
+        href={site.iosStoreUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Download ${site.name} on the App Store (opens in a new tab)`}
+      >
+        <span class="store-badge__label">Download on the</span>
+        <span class="store-badge__name">App Store</span>
+      </a>
+    ) : null
+  }
+</div>
+
+<style>
+  .store-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .store-badge {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 10.5rem;
+    padding: 0.625rem 1.125rem;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .store-badge:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .store-badge--google {
+    background: #0b1220;
+    color: #fff;
+    border: 1px solid #1e293b;
+  }
+
+  .store-badge--apple {
+    background: #0b1220;
+    color: #fff;
+    border: 1px solid #1e293b;
+  }
+
+  .store-badge__label {
+    font-size: 0.625rem;
+    line-height: 1.2;
+    text-transform: none;
+    letter-spacing: 0.02em;
+    opacity: 0.85;
+  }
+
+  .store-badge__name {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+</style>
