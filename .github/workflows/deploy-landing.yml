@@ -13,6 +13,10 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # Project site: https://haroon-fayyaz.github.io/taskframe/
+      ASTRO_SITE: https://haroon-fayyaz.github.io/taskframe
+      ASTRO_BASE: /taskframe
 
     steps:
       - name: Checkout repository

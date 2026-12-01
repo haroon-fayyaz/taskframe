@@ -14,7 +14,7 @@ npm run preview  # serve production build
 
 ## Deploy
 
-`astro.config.mjs` sets `site` to `https://jobphotoreport.app`. Update that URL and `src/config/site.ts` store links before production deploy.
+`astro.config.mjs` reads `ASTRO_SITE` and `ASTRO_BASE`. GitHub Pages deploy (see `.github/workflows/deploy-landing.yml`) uses `https://haroon-fayyaz.github.io/taskframe` and base `/taskframe`. For a root custom domain, build with `ASTRO_SITE=https://jobphotoreport.app` and `ASTRO_BASE=/` (or omit both). Update `src/config/site.ts` store links before production deploy.
 
 After deploy, update `privacyPolicyUrl` in the React Native app `src/config/env.ts` to point at this hosted `/privacy-policy` page.
 

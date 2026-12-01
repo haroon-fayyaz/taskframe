@@ -3,6 +3,9 @@ import MainLayout from '../layouts/MainLayout.astro';
 import FAQ from '../components/FAQ.astro';
 import SupportHelpHub from '../components/SupportHelpHub.astro';
 import type { FaqItem } from '../components/FAQ.astro';
+import { withBase } from '../lib/paths';
+
+const privacyHref = withBase('/privacy-policy');
 
 const faqs: FaqItem[] = [
   {
@@ -48,7 +51,7 @@ const faqs: FaqItem[] = [
   {
     question: 'Where can I read the privacy policy in the app?',
     answer:
-      '<p>Open <strong>Settings</strong> and tap <strong>Privacy policy</strong> (opens this website when a connection is available). You can also visit the <a href="/privacy-policy">Privacy Policy</a> page here.</p>',
+      `<p>Open <strong>Settings</strong> and tap <strong>Privacy policy</strong> (opens this website when a connection is available). You can also visit the <a href="${privacyHref}">Privacy Policy</a> page here.</p>`,
   },
 ];
 
@@ -84,7 +87,7 @@ const meta =
         <li><strong>Share sheet fails:</strong> Try saving the PDF or backup to Files first, then share from there.</li>
         <li><strong>Location address missing:</strong> Ensure location permission is granted and location options are on in photo settings; geocoding needs a brief network connection.</li>
         <li><strong>After restore:</strong> If restore fails, the app attempts a safety snapshot—do not force-quit during restore.</li>
-        <li><strong>Privacy policy won’t open:</strong> Check connectivity, or open <a href="/privacy-policy">Privacy Policy</a> in a browser.</li>
+        <li><strong>Privacy policy won’t open:</strong> Check connectivity, or open <a href={privacyHref}>Privacy Policy</a> in a browser.</li>
       </ul>
     </div>
   </section>

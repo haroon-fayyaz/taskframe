@@ -2,6 +2,7 @@
 import StoreBadgeLinks from './StoreBadgeLinks.astro';
 import SupportContact from './SupportContact.astro';
 import { site } from '../config/site';
+import { withBase } from '../lib/paths';
 ---
 
 <section class="section answers">
@@ -17,8 +18,8 @@ import { site } from '../config/site';
       </li>
       <li>
         <strong>On this site:</strong>
-        <a href="/privacy-policy">Privacy Policy</a> for how data is handled, plus the
-        <a href="/support#faq">FAQs</a> and troubleshooting tips below.
+        <a href={withBase('/privacy-policy')}>Privacy Policy</a> for how data is handled, plus the
+        <a href={withBase('/support#faq')}>FAQs</a> and troubleshooting tips below.
       </li>
       <li>
         <strong>Get the app:</strong> Download {site.name} on Android and iOS.

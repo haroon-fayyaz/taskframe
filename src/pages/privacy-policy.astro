@@ -1,5 +1,6 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
+import { withBase } from '../lib/paths';
 
 const lastUpdated = 'October 18, 2026';
 const effectiveDate = 'October 18, 2026';
@@ -257,7 +258,7 @@ const meta =
         </p>
 
         <h2 id="contact">14. Contact</h2>
-        <p>For in-app help without a support inbox on this site, see the <a href="/support">Support</a> page.</p>
+        <p>For in-app help without a support inbox on this site, see the <a href={withBase('/support')}>Support</a> page.</p>
       </article>
     </div>
   </section>

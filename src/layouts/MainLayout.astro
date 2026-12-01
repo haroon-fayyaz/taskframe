@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../config/site';
+import { stripBase, withBase } from '../lib/paths';
 
 interface Props {
   title: string;
@@ -19,7 +20,10 @@ const {
 } = Astro.props;
 
 const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
-const canonical = new URL(canonicalPath, Astro.site ?? 'https://jobphotoreport.app');
+const siteRelativePath = stripBase(
+  canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`,
+);
+const canonical = new URL(withBase(siteRelativePath), Astro.site ?? 'https://jobphotoreport.app');
 ---
 
 <!doctype html>
@@ -31,12 +35,12 @@ const canonical = new URL(canonicalPath, Astro.site ?? 'https://jobphotoreport.a
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical.href} />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/png" href={withBase('/favicon.png')} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.href} />
-    <meta property="og:image" content={new URL(ogImage, canonical).href} />
+    <meta property="og:image" content={new URL(withBase(ogImage), canonical).href} />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />

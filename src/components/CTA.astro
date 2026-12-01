@@ -1,6 +1,7 @@
 ---
 import Button from './Button.astro';
 import StoreButtons from './StoreButtons.astro';
+import { withBase } from '../lib/paths';
 
 interface Props {
   title?: string;
@@ -19,7 +20,7 @@ const {
       <h2>{title}</h2>
       <p>{description}</p>
       <StoreButtons onDark />
-      <Button href="/support" variant="secondary" size="lg" class="cta__support">
+      <Button href={withBase('/support')} variant="secondary" size="lg" class="cta__support">
         View support &amp; FAQs
       </Button>
     </div>
